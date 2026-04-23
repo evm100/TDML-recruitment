@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Triton Droids Motor Lab — Task Force Intake</title>
+  <meta name="description" content="Classified. Applicants only.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=2">
+
+  <!-- Flag JS as available before body renders so the caption reveal
+       starts hidden. No-JS users keep the captions visible. -->
+  <script>document.documentElement.classList.add('js-hero');</script>
+</head>
+<body>
+
+  <!-- ================================================================
+       CLASSIFIED RIBBON
+       The CLASSIFIED pill opens dossier-02 (the spec document).
+       Right-side indices [ 01 ] [ 04 ] open the other two dossiers.
+       Visible section numbers on the page are 03 and 05 — the gaps
+       (01, 02, 04) are the invitation to investigate.
+       ================================================================ -->
+  <div class="ribbon">
+    <a href="#dossier-02" class="ribbon__tag ribbon__tag--link" data-dossier="02" aria-label="Open classified document">CLASSIFIED</a>
+    <span class="ribbon__route">TDML / TASK-FORCE INTAKE / 2026-Q2</span>
+    <nav class="ribbon__dossier" aria-label="Dossier fragments">
+      <a href="#dossier-01" class="ribbon__index" data-dossier="01" aria-label="Open dossier 01">[ 01 ]</a>
+      <a href="#dossier-04" class="ribbon__index" data-dossier="04" aria-label="Open dossier 04">[ 04 ]</a>
+    </nav>
+  </div>
+
+  <!-- ================================================================
+       HERO
+       ================================================================ -->
+  <section class="hero" id="top">
+    <div class="hero__stage">
+      <canvas id="hero-canvas" class="hero__canvas"></canvas>
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="hero__vignette" aria-hidden="true"></div>
+
+      <div class="hero__overlay">
+        <div class="hero__logo" id="logo">
+          <!-- Drop in real SVG/PNG logo here; placeholder mark below. -->
+          <div class="logo-mark">TDML</div>
+          <div class="logo-wordmark">Triton Droids Motor Lab</div>
+        </div>
+
+        <div class="hero__captions">
+          <p class="hero__tagline">
+            <span>We are building the actuator</span>
+            <span>that makes robots affordable.</span>
+          </p>
+          <p class="hero__sub">By invitation.</p>
+        </div>
+      </div>
+
+      <a class="hero__scroll" href="#crucible" aria-label="Scroll to timeline">
+        <span class="hero__chevron" aria-hidden="true">&#9662;</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       03 / THE CRUCIBLE — timeline only.
+       ================================================================ -->
+  <section class="section" id="crucible">
+    <div class="section__inner">
+      <p class="section__eyebrow">03 / THE CRUCIBLE</p>
+      <h2 class="section__title">48 hours to design, fail, and pivot.</h2>
+
+      <!-- Countdown targets the next upcoming milestone in the timeline.
+           Auto-advances through the three events; disappears after the last.
+           Times in data-ts are ISO-8601 with -07:00 (PDT) offset. -->
+      <div class="countdown" id="countdown" aria-live="polite" hidden>
+        <div class="countdown__head">
+          <span class="countdown__label">T&minus; TO NEXT MILESTONE</span>
+          <span class="countdown__target" id="countdown-target"></span>
+        </div>
+        <div class="countdown__clock" role="timer">
+          <div class="countdown__seg">
+            <span class="countdown__num" id="cd-days">00</span>
+            <span class="countdown__unit">DAYS</span>
+          </div>
+          <span class="countdown__sep" aria-hidden="true">:</span>
+          <div class="countdown__seg">
+            <span class="countdown__num" id="cd-hours">00</span>
+            <span class="countdown__unit">HRS</span>
+          </div>
+          <span class="countdown__sep" aria-hidden="true">:</span>
+          <div class="countdown__seg">
+            <span class="countdown__num" id="cd-mins">00</span>
+            <span class="countdown__unit">MIN</span>
+          </div>
+          <span class="countdown__sep" aria-hidden="true">:</span>
+          <div class="countdown__seg">
+            <span class="countdown__num" id="cd-secs">00</span>
+            <span class="countdown__unit">SEC</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline"
+           data-milestones='[
+             {"name":"Applications close","ts":"2026-05-06T23:59:00-07:00"},
+             {"name":"Challenge drops","ts":"2026-05-08T12:00:00-07:00"},
+             {"name":"Submissions due","ts":"2026-05-10T12:00:00-07:00"}
+           ]'>
+        <div class="timeline__row">
+          <div class="timeline__when">Wed May 6th, 2026 &middot; 23:59 PDT</div>
+          <div class="timeline__what">Applications close.</div>
+        </div>
+        <div class="timeline__row">
+          <div class="timeline__when">Fri May 8th, 2026 &middot; 12:00 PDT</div>
+          <div class="timeline__what">Challenge drops to shortlisted applicants.</div>
+        </div>
+        <div class="timeline__row">
+          <div class="timeline__when">Sun May 10, 2026 &middot; 12:00 PDT</div>
+          <div class="timeline__what">Submissions due. No extensions.</div>
+        </div>
+      </div>
+
+      <p class="section__body section__body--tight">Scope disclosed on the day. No earlier.</p>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       05 / INITIAL INTAKE — the form.
+       ================================================================ -->
+  <section class="section section--intake" id="apply">
+    <div class="section__inner">
+      <p class="section__eyebrow">05 / INITIAL INTAKE</p>
+      <h2 class="section__title">Apply.</h2>
+
+      <p class="intake__warning">
+        Applications close <strong>Wed May 6 &middot; 23:59 PDT</strong>. Shortlisted candidates receive the challenge on <strong>Fri May 8 &middot; 12:00 PDT</strong>.
+      </p>
+
+      <form id="intake-form" class="form" novalidate>
+
+        <div class="field">
+          <label class="field__label" for="f-name"><span class="field__num">01</span> Full Name</label>
+          <input class="field__input" id="f-name" name="name" type="text" required autocomplete="name">
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="f-email"><span class="field__num">02</span> UCSD Email</label>
+          <p class="field__hint">Must be your <code>@ucsd.edu</code> address. This is the primary contact channel for the challenge drop.</p>
+          <input class="field__input" id="f-email" name="email" type="email"
+                 required autocomplete="email"
+                 pattern="[a-zA-Z0-9._%+\-]+@ucsd\.edu"
+                 placeholder="you@ucsd.edu"
+                 title="UCSD email address required (@ucsd.edu)">
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="f-major"><span class="field__num">03</span> Major &amp; Year</label>
+          <input class="field__input" id="f-major" name="major" type="text" required placeholder="e.g., Electrical Engineering, Junior">
+        </div>
+
+        <fieldset class="field field--group">
+          <legend class="field__label"><span class="field__num">04</span> Primary Engineering Discipline</legend>
+          <label class="option">
+            <input type="radio" name="discipline" value="mechanical" required>
+            <span>Mechanical Design &amp; CAD</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="discipline" value="electrical">
+            <span>Electrical &amp; PCB Layout</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="discipline" value="firmware">
+            <span>Firmware &amp; Embedded Systems</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="discipline" value="controls">
+            <span>Control Theory &amp; Dynamics</span>
+          </label>
+        </fieldset>
+
+        <div class="field">
+          <label class="field__label" for="f-proof"><span class="field__num">05</span> Proof of Work</label>
+          <p class="field__hint">
+            Link to your proudest physical build or technical project. Personal site, GitHub, GrabCAD, public Drive folder. Permissions must be public.
+          </p>
+          <input class="field__input" id="f-proof" name="proof" type="url" required placeholder="https://">
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="f-contribution"><span class="field__num">06</span> Context of Contribution</label>
+          <p class="field__hint">
+            What was your specific, individual contribution? Be exact.
+          </p>
+          <textarea class="field__input field__input--area" id="f-contribution" name="contribution" required rows="5"></textarea>
+        </div>
+
+        <fieldset class="field field--group">
+          <legend class="field__label"><span class="field__num">07</span> The Reality Check</legend>
+          <p class="field__hint">
+            15+ hours per week through summer. If shortlisted, a 48-hour technical challenge starting Fri May 8 at 12:00 PDT. Can you meet these?
+          </p>
+          <label class="option">
+            <input type="radio" name="reality" value="yes" required>
+            <span>Yes</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="reality" value="no">
+            <span>No</span>
+          </label>
+        </fieldset>
+
+        <button class="submit" type="submit">
+          <span class="submit__label">Enter the Crucible</span>
+          <span class="submit__arrow" aria-hidden="true">&rarr;</span>
+        </button>
+
+        <p class="status" id="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       FOOTER
+       ================================================================ -->
+  <footer class="footer">
+    <div class="footer__left">
+      <span class="footer__mark">TDML</span>
+      <span class="footer__desc">Triton Droids &middot; UC San Diego</span>
+    </div>
+    <div class="footer__right">
+      <span class="footer__meta">v2026.04</span>
+    </div>
+  </footer>
+
+  <!-- ================================================================
+       DOSSIER 01 / MISSION
+       ================================================================ -->
+  <dialog class="dossier" id="dossier-01" aria-labelledby="dossier-01-title">
+    <form method="dialog" class="dossier__dismiss">
+      <button class="dossier__close" aria-label="Close dossier">&times;</button>
+    </form>
+    <div class="dossier__header">
+      <span class="dossier__tag">DOSSIER &middot; 01 &middot; MISSION</span>
+    </div>
+    <div class="dossier__body">
+      <p class="section__eyebrow">01 / MISSION</p>
+      <h2 class="section__title" id="dossier-01-title">Foundational hardware.</h2>
+      <div class="section__body">
+        <p>The <strong>Triton Droids Motor Lab</strong> is designing a quasi-direct-drive actuator platform from scratch, a family of slim, high-torque units similar to the MIT Cheetah actuator.</p>
+        <p class="emphasis">Building in-house keeps costs down and gives our ML and simulation teams direct control of the hardware they're writing against.</p>
+        <p>Our goal is to have working prototypes ready for the humanoid by the end of summer.</p>
+      </div>
+      <a class="dossier__return" href="#apply" data-close>&larr; Return to intake</a>
+    </div>
+  </dialog>
+
+  <!-- ================================================================
+       DOSSIER 02 / ACCESS DENIED
+       Opened from the CLASSIFIED pill in the ribbon.
+       Styled as a hacker-terminal session that refuses access but
+       leaks enough structure to confirm the document exists.
+       ================================================================ -->
+  <dialog class="dossier dossier--denied" id="dossier-02" aria-labelledby="denied-title">
+    <div class="terminal">
+      <header class="terminal__chrome">
+        <div class="terminal__chrome-left">
+          <span class="terminal__led" aria-hidden="true"></span>
+          <span class="terminal__host">tdml-sec-01</span>
+        </div>
+        <span class="terminal__path">/secure/actuator_v2.spec</span>
+        <span class="terminal__session">SESSION &middot; GUEST</span>
+        <form method="dialog" class="dossier__dismiss">
+          <button class="dossier__close" aria-label="Close terminal">&times;</button>
+        </form>
+      </header>
+
+      <div class="terminal__scanlines" aria-hidden="true"></div>
+
+      <div class="terminal__body">
+        <div class="terminal__log">
+          <p><span class="terminal__ts">[2026-04-23 14:22:08]</span> auth req received</p>
+          <p><span class="terminal__ts">[2026-04-23 14:22:08]</span> verifying credentials&hellip;</p>
+          <p><span class="terminal__ts">[2026-04-23 14:22:08]</span> clearance <code>TASK-FORCE-L3</code> <span class="terminal__err">NOT FOUND</span></p>
+          <p><span class="terminal__ts">[2026-04-23 14:22:08]</span> session tagged <code>guest-0x7f3a2d</code></p>
+        </div>
+
+        <div class="terminal__denied" role="status">
+          <span class="terminal__denied-bar" id="denied-title">ACCESS DENIED</span>
+        </div>
+
+        <div class="terminal__cmd">
+          <span class="terminal__prompt">guest@sec-01:~$</span>
+          <span class="terminal__typed">cat /secure/actuator_v2.spec</span>
+        </div>
+
+        <p class="terminal__note">&gt; partial disclosure permitted &mdash; field names only.</p>
+
+        <div class="terminal__specs">
+          <div class="terminal__row">
+            <span class="terminal__row-key">STATOR</span>
+            <span class="terminal__row-dots" aria-hidden="true"></span>
+            <span class="terminal__row-val terminal__row-val--denied">[ REDACTED ]</span>
+          </div>
+          <div class="terminal__row">
+            <span class="terminal__row-key">MAGNETS</span>
+            <span class="terminal__row-dots" aria-hidden="true"></span>
+            <span class="terminal__row-val terminal__row-val--denied">[ REDACTED ]</span>
+          </div>
+          <div class="terminal__row">
+            <span class="terminal__row-key">ROTOR</span>
+            <span class="terminal__row-dots" aria-hidden="true"></span>
+            <span class="terminal__row-val terminal__row-val--denied">[ REDACTED ]</span>
+          </div>
+          <div class="terminal__row">
+            <span class="terminal__row-key">CONTROLLER</span>
+            <span class="terminal__row-dots" aria-hidden="true"></span>
+            <span class="terminal__row-val terminal__row-val--denied">[ REDACTED ]</span>
+          </div>
+          <div class="terminal__row">
+            <span class="terminal__row-key">BUDGET</span>
+            <span class="terminal__row-dots" aria-hidden="true"></span>
+            <span class="terminal__row-val terminal__row-val--denied">[ REDACTED ]</span>
+          </div>
+          <div class="terminal__row">
+            <span class="terminal__row-key">END STATE</span>
+            <span class="terminal__row-dots" aria-hidden="true"></span>
+            <span class="terminal__row-val terminal__row-val--ok">SUMMER 2026</span>
+          </div>
+        </div>
+
+        <div class="terminal__cmd">
+          <span class="terminal__prompt">guest@sec-01:~$</span>
+          <span class="terminal__cursor" aria-hidden="true"></span>
+        </div>
+
+        <p class="terminal__footer">
+          connection closed &middot; elevate to <code>TASK-FORCE-L3</code> for full access
+        </p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ================================================================
+       DOSSIER 04 / RULES OF ENGAGEMENT
+       ================================================================ -->
+  <dialog class="dossier" id="dossier-04" aria-labelledby="dossier-04-title">
+    <form method="dialog" class="dossier__dismiss">
+      <button class="dossier__close" aria-label="Close dossier">&times;</button>
+    </form>
+    <div class="dossier__header">
+      <span class="dossier__tag">DOSSIER &middot; 04 &middot; RULES OF ENGAGEMENT</span>
+    </div>
+    <div class="dossier__body">
+      <p class="section__eyebrow">04 / RULES OF ENGAGEMENT</p>
+      <h2 class="section__title" id="dossier-04-title">What you&rsquo;re agreeing to.</h2>
+
+      <div class="rules">
+        <div class="rule">
+          <div class="rule__key">LAB HOURS</div>
+          <div class="rule__val">Spring quarter - Saturdays, 14:00&ndash;18:00. Plus the weekday push.</div>
+        </div>
+        <div class="rule">
+          <div class="rule__key">COMMITMENT</div>
+          <div class="rule__val">15+ hours per week. Non-negotiable through summer.</div>
+        </div>
+        <div class="rule">
+          <div class="rule__key">RESOURCES</div>
+          <div class="rule__val">DIB + Envision makerspaces. Scavenge before you buy.</div>
+        </div>
+        <div class="rule">
+          <div class="rule__key">COMPENSATION</div>
+          <div class="rule__val">A working actuator platform with your name on it.</div>
+        </div>
+      </div>
+
+      <p class="warning">
+        If you have not built hardware or shipped code outside of mandatory coursework, do not apply.
+      </p>
+
+      <a class="dossier__return" href="#apply" data-close>&larr; Return to intake</a>
+    </div>
+  </dialog>
+
+  <!-- ================================================================
+       SCRIPTS
+       ================================================================ -->
+  <script src="hero-scroll.js?v=2"></script>
+  <script type="module">
+    import('./hero.js?v=2').catch(err => {
+      console.warn('[TDML hero] init failed:', err);
+      document.querySelector('.hero')?.classList.add('hero--no-webgl');
+    });
+  </script>
+  <script src="form.js?v=2"></script>
+  <script src="countdown.js?v=2"></script>
+</body>
+</html>
