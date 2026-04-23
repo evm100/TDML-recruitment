@@ -7,11 +7,9 @@ const CONFIG = {
   //   Google Apps Script Web App:  https://script.google.com/macros/s/.../exec
   //   Formspree:                   https://formspree.io/f/XXXXXXX
   //
-  // NOTE: Google Apps Script Web Apps do not accept Content-Type: application/json
-  // (CORS preflight fails). If using Apps Script, switch the fetch below to
-  //   headers: { 'Content-Type': 'text/plain;charset=utf-8' }
-  // and parse e.postData.contents as JSON server-side.
-  endpoint: '',
+  // Google Apps Script Web App endpoint (ends in /exec).
+  // Paste the deployed URL here.
+  endpoint: 'https://script.google.com/macros/s/AKfycbxtJFoQNZkk4oxvnU4ZFL64fwIijthjtAAk1PDDjyLHptWEl1o2c2Isb_dfRgxssCSptA/exec',
 
   // Optional: shown in the error message if submission fails. Leave '' to omit.
   contactEmail: '',
@@ -38,6 +36,13 @@ function wireForm() {
 
     if (!form.reportValidity()) return;
 
+    // Ignition — white-hot flash on commit. Re-trigger each submit by
+    // removing the class, forcing reflow, then re-adding.
+    submitBtn.classList.remove('submit--igniting');
+    void submitBtn.offsetWidth;
+    submitBtn.classList.add('submit--igniting');
+    setTimeout(() => submitBtn.classList.remove('submit--igniting'), 500);
+
     const data = Object.fromEntries(new FormData(form).entries());
     data.submittedAt = new Date().toISOString();
     data.userAgent = navigator.userAgent;
@@ -56,7 +61,7 @@ function wireForm() {
     try {
       const res = await fetch(CONFIG.endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(data),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);

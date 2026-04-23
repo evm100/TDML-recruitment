@@ -735,13 +735,19 @@ html.js-hero .hero__captions {
   outline-offset: 3px;
 }
 
-/* Submit */
+/* Submit — "Enter the Crucible"
+   Hollow by default. Interior breathes an amber ember 0 → 20% over 10s,
+   anchored at the base like coals in a crucible. On valid submit, form.js
+   toggles .submit--igniting and a brief white-hot flash fires. */
 
 .submit {
   margin-top: 0.5rem;
-  background: var(--accent);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: transparent;
   border: 1px solid var(--accent);
-  color: var(--bg);
+  color: var(--fg);
   padding: 1rem 1.5rem;
   font-family: var(--font-display);
   font-size: 1rem;
@@ -752,16 +758,60 @@ html.js-hero .hero__captions {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+  transition: border-color 0.25s ease, transform 0.12s ease, box-shadow 0.25s ease;
   align-self: flex-start;
+}
+
+.submit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 95% 75% at 50% 115%,
+    #ff7a2a 0%,
+    #ff5a1a 22%,
+    rgba(255, 120, 40, 0.35) 55%,
+    transparent 80%
+  );
+  opacity: 0;
+  animation: ember-breathe 10s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.submit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 140% 120% at 50% 105%,
+    #ffffff 0%,
+    #ffe2a8 25%,
+    #ff8a28 60%,
+    rgba(255, 100, 30, 0) 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.submit__label,
+.submit__arrow {
+  position: relative;
+  z-index: 1;
 }
 
 .submit:hover,
 .submit:focus-visible {
-  background: var(--accent-hot);
-  border-color: var(--accent-hot);
-  color: var(--bg);
+  border-color: #ffb066;
   outline: none;
+}
+.submit:focus-visible {
+  box-shadow: 0 0 0 2px rgba(255, 176, 102, 0.5);
+}
+.submit:hover::before,
+.submit:focus-visible::before {
+  animation-name: ember-breathe-hover;
 }
 
 .submit:active { transform: translateY(1px); }
@@ -769,11 +819,55 @@ html.js-hero .hero__captions {
 .submit__arrow { transition: transform 0.15s ease; }
 .submit:hover .submit__arrow { transform: translateX(4px); }
 
-.submit:disabled { opacity: 0.55; cursor: not-allowed; }
+.submit:disabled:not(.submit--igniting) {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
 .submit:disabled:hover {
-  background: var(--accent);
-  color: var(--bg);
+  border-color: var(--accent);
   transform: none;
+  box-shadow: none;
+}
+
+.submit--igniting {
+  animation: submit-ignite-border 450ms ease-out forwards;
+}
+.submit--igniting::after {
+  animation: submit-ignite-flash 450ms ease-out forwards;
+}
+
+@keyframes ember-breathe {
+  0%, 100% { opacity: 0; }
+  50%      { opacity: 0.2; }
+}
+
+@keyframes ember-breathe-hover {
+  0%, 100% { opacity: 0.08; }
+  50%      { opacity: 0.38; }
+}
+
+@keyframes submit-ignite-flash {
+  0%   { opacity: 0; }
+  10%  { opacity: 0.9; }
+  25%  { opacity: 0.7; }
+  100% { opacity: 0; }
+}
+
+@keyframes submit-ignite-border {
+  0%   { border-color: var(--accent); box-shadow: none; }
+  10%  {
+    border-color: #ffd8a0;
+    box-shadow:
+      0 0 28px rgba(255, 200, 120, 0.9),
+      inset 0 0 22px rgba(255, 220, 160, 0.5);
+  }
+  100% { border-color: var(--accent); box-shadow: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .submit::before { animation: none; opacity: 0.12; }
+  .submit--igniting,
+  .submit--igniting::after { animation: none; }
 }
 
 .status {
